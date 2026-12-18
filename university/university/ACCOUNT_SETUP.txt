@@ -1,0 +1,25 @@
+ACCOUNT AND DATA SETUP
+
+1) Set your MySQL password in src/main/resources/application.properties.
+2) Run database.sql once.
+3) Start the Spring Boot backend on port 8080.
+4) Register a normal Student or Staff account from the Angular website. Passwords are stored as BCrypt hashes.
+5) To make an account the maintenance Admin, register it normally as Staff, then run this SQL in MySQL:
+
+   USE university_maintenance;
+   UPDATE users SET role = 'ADMIN' WHERE email = 'admin-email@university.edu';
+
+6) Start Angular at http://localhost:4200.
+
+The Angular app stores the logged-in user's id locally and sends it in X-User-Id. This is a temporary classroom/demo approach, not production authentication. Do not deploy it publicly without proper authentication/authorization (for example Spring Security with sessions/JWT).
+
+API endpoints:
+POST /api/auth/register
+POST /api/auth/login
+GET /api/categories
+GET /api/reports (requires X-User-Id; Admin gets all, Student/Staff get own)
+POST /api/reports (requires X-User-Id)
+PUT /api/reports/{id} (requires X-User-Id; only Admin can change status)
+DELETE /api/reports/{id} (requires X-User-Id)
+GET /api/comments/report/{reportId} (requires X-User-Id)
+POST /api/comments (requires X-User-Id)
